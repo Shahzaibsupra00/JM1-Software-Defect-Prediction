@@ -1,11 +1,19 @@
-# Predicting Defective Software Modules from Static Code Metrics: An XGBoost Study on the NASA PROMISE JM1 Dataset
+# Week 3 Report — NASA PROMISE JM1 Software Defect Prediction
 
-**Author:** Shahzaib Hassan  
-**Department:** Department of Software Engineering  
-**Institution:** University of Gujrat  
-**Project Type:** Individual Machine Learning Semester Project  
-**Dataset:** NASA PROMISE JM1 (OpenML Dataset ID: 1053)  
-**Model:** Tuned XGBoost Classifier  
+| Field | Details |
+|---|---|
+| **Project** | Software Defect Prediction on NASA PROMISE JM1 |
+| **Submitted by** | Shahzaib Hassan |
+| **Roll Number** | 23011598-001 |
+| **Section** | 7th A (Morning) |
+| **Project Type** | Individual |
+| **Course** | Machine Learning Semester Project |
+| **Project Dataset** | NASA PROMISE JM1 |
+| **Dataset Source** | OpenML |
+| **Model** | XGBoost Classifier |
+| **Primary Evaluation Metric** | ROC-AUC |
+| **Target Variable** | `defects` |
+| **Milestone** | `Week 3 — redicting Defective Software Modules from Static Code Metrics: An XGBoost Study on the NASA PROMISE JM1 Dataset` |
 
 ---
 

@@ -1,14 +1,19 @@
 # Week 2 Report — Hyperparameter Tuning and Ablation Studies
 
-**Project:** Software Defect Prediction Using XGBoost  
-**Dataset:** NASA PROMISE JM1  
-**Dataset Source:** OpenML  
-**OpenML Dataset ID:** 1053  
-**Dataset Version:** 1  
-**Model:** XGBoost Classifier  
-**Primary Evaluation Metric:** ROC-AUC  
-**Target Variable:** `defects`  
-**Experiment Period:** Week 2  
+| Field | Details |
+|---|---|
+| **Project** | Software Defect Prediction on NASA PROMISE JM1 |
+| **Submitted by** | Shahzaib Hassan |
+| **Roll Number** | 23011598-001 |
+| **Section** | 7th A (Morning) |
+| **Project Type** | Individual |
+| **Course** | Machine Learning Semester Project |
+| **Project Dataset** | NASA PROMISE JM1 |
+| **Dataset Source** | OpenML |
+| **Model** | XGBoost Classifier |
+| **Primary Evaluation Metric** | ROC-AUC |
+| **Target Variable** | `defects` |
+| **Milestone** | `Week 2` |
 
 ---
 
