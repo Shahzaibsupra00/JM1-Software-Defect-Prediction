@@ -1,0 +1,28 @@
+{
+    "project": "NASA PROMISE JM1 Software Defect Prediction",
+    "dataset_id": 1053,
+    "model": "XGBoost Classifier",
+    "training_dataset": "data/splits/train.parquet",
+    "test_dataset_used": false,
+    "target_column": "defects",
+    "number_of_training_rows": 7129,
+    "number_of_features": 21,
+    "training_class_distribution": {
+        "0": 5524,
+        "1": 1605
+    },
+    "baseline_parameters": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "eval_metric": "logloss",
+        "random_state": 42,
+        "objective": "binary:logistic"
+    },
+    "class_weighting_applied": false,
+    "training_time_seconds": 1.0372,
+    "saved_model": "models/xgboost_baseline.json",
+    "training_status": "successful"
+}

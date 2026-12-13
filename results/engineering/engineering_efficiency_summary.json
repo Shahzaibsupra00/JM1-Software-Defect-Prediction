@@ -1,0 +1,33 @@
+{
+    "project": "NASA PROMISE JM1 Software Defect Prediction",
+    "model": "Final Tuned XGBoost",
+    "training": {
+        "training_samples": 7129,
+        "training_time_seconds": 2.0273
+    },
+    "model_storage": {
+        "file": "models/final_xgboost_pipeline.joblib",
+        "size_bytes": 802967,
+        "size_mb": 0.765769
+    },
+    "inference": {
+        "test_samples_per_batch": 1783,
+        "number_of_features": 21,
+        "warmup_runs": 5,
+        "benchmark_runs": 30,
+        "average_batch_time_seconds": 0.019021969998721033,
+        "best_batch_time_seconds": 0.017581499996595085,
+        "worst_batch_time_seconds": 0.025903700035996735,
+        "average_latency_ms_per_record": 0.010668519348693792,
+        "throughput_records_per_second": 93733.71948961556
+    },
+    "environment": {
+        "operating_system": "Windows-10-10.0.19045-SP0",
+        "python_version": "3.13.15",
+        "pandas_version": "3.1.2",
+        "scikit_learn_version": "1.9.1",
+        "xgboost_version": "3.4.1",
+        "joblib_version": "1.6.0"
+    },
+    "benchmark_note": "Inference was benchmarked on the full holdout feature matrix after warm-up. Timing excludes model loading and data loading. Results depend on the hardware and software environment."
+}

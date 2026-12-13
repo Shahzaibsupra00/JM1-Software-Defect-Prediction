@@ -1,0 +1,82 @@
+{
+    "project": "NASA PROMISE JM1 Software Defect Prediction",
+    "experiment": "Classification Threshold Analysis",
+    "training_dataset": "data/splits/train.parquet",
+    "test_dataset_used": false,
+    "cv_strategy": "5-Fold Stratified Cross-Validation",
+    "random_state": 42,
+    "thresholds_tested": [
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9
+    ],
+    "probability_method": "Out-of-fold predictions",
+    "imputation": "Median, fitted separately inside each fold",
+    "class_weighting": "Negative / Positive training samples, calculated per fold",
+    "results": {
+        "Baseline": {
+            "threshold_0_50": {
+                "experiment": "Baseline",
+                "threshold": 0.5,
+                "accuracy": 0.7778089493617618,
+                "precision": 0.5239179954441914,
+                "recall": 0.14330218068535824,
+                "f1_score": 0.22504892367906065,
+                "mcc": 0.1832469578970602
+            },
+            "best_f1": {
+                "threshold": 0.2,
+                "f1_score": 0.4476271911073108,
+                "precision": 0.3407094044907257,
+                "recall": 0.6523364485981309,
+                "accuracy": 0.6375368214335811,
+                "mcc": 0.2408527443166728
+            },
+            "best_mcc": {
+                "threshold": 0.3,
+                "mcc": 0.2609085422362715,
+                "f1_score": 0.4255587031790998
+            }
+        },
+        "Class-Weighted": {
+            "threshold_0_50": {
+                "experiment": "Class-Weighted",
+                "threshold": 0.5,
+                "accuracy": 0.6936456726048534,
+                "precision": 0.37569772434521254,
+                "recall": 0.5451713395638629,
+                "f1_score": 0.44483985765124556,
+                "mcc": 0.25109655792171887
+            },
+            "best_f1": {
+                "threshold": 0.45,
+                "f1_score": 0.4484422992540588,
+                "precision": 0.34608872333220453,
+                "recall": 0.636760124610592,
+                "accuracy": 0.6473558703885538,
+                "mcc": 0.24351664017355693
+            },
+            "best_mcc": {
+                "threshold": 0.55,
+                "mcc": 0.26262209365043215,
+                "f1_score": 0.43841214244016347
+            }
+        }
+    },
+    "important_note": "Best thresholds are exploratory selections using training out-of-fold predictions. Do not report their optimized metrics as independent final test performance. Freeze the chosen threshold before evaluating the holdout test set.",
+    "execution_time_seconds": 10.0332
+}

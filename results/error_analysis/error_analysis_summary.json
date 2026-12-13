@@ -1,0 +1,99 @@
+{
+    "project": "NASA PROMISE JM1 Software Defect Prediction",
+    "model": "Final Tuned XGBoost",
+    "evaluation_dataset": "data/splits/test.parquet",
+    "test_samples": 1783,
+    "decision_threshold": 0.5,
+    "prediction_outcome_counts": {
+        "TP": 65,
+        "TN": 1349,
+        "FP": 32,
+        "FN": 337
+    },
+    "total_incorrect_predictions": 369,
+    "false_negative_rate": 0.8383084577114428,
+    "false_positive_rate": 0.023171614771904415,
+    "probability_summary": {
+        "TP": {
+            "count": 65,
+            "mean_probability": 0.5867510276923077,
+            "median_probability": 0.56707823
+        },
+        "TN": {
+            "count": 1349,
+            "mean_probability": 0.18535156184877685,
+            "median_probability": 0.16300932
+        },
+        "FP": {
+            "count": 32,
+            "mean_probability": 0.5943604415624999,
+            "median_probability": 0.580379125
+        },
+        "FN": {
+            "count": 337,
+            "mean_probability": 0.24808732773590506,
+            "median_probability": 0.23151605
+        }
+    },
+    "top_feature_differences": {
+        "FN vs TP": [
+            {
+                "feature": "ev(g)",
+                "standardized_mean_difference": -1.1799397676956394,
+                "absolute_effect_size": 1.1799397676956394
+            },
+            {
+                "feature": "loc",
+                "standardized_mean_difference": -1.1567646829848441,
+                "absolute_effect_size": 1.1567646829848441
+            },
+            {
+                "feature": "branchCount",
+                "standardized_mean_difference": -1.1083987699055202,
+                "absolute_effect_size": 1.1083987699055202
+            },
+            {
+                "feature": "lOBlank",
+                "standardized_mean_difference": -1.0353188694706705,
+                "absolute_effect_size": 1.0353188694706705
+            },
+            {
+                "feature": "iv(g)",
+                "standardized_mean_difference": -1.0343341298668565,
+                "absolute_effect_size": 1.0343341298668565
+            }
+        ],
+        "FP vs TN": [
+            {
+                "feature": "loc",
+                "standardized_mean_difference": 1.6854557282518114,
+                "absolute_effect_size": 1.6854557282518114
+            },
+            {
+                "feature": "v(g)",
+                "standardized_mean_difference": 1.264514733832605,
+                "absolute_effect_size": 1.264514733832605
+            },
+            {
+                "feature": "branchCount",
+                "standardized_mean_difference": 1.245511506448219,
+                "absolute_effect_size": 1.245511506448219
+            },
+            {
+                "feature": "lOComment",
+                "standardized_mean_difference": 1.1011807206988913,
+                "absolute_effect_size": 1.1011807206988913
+            },
+            {
+                "feature": "lOCode",
+                "standardized_mean_difference": 1.0939986652949312,
+                "absolute_effect_size": 1.0939986652949312
+            }
+        ]
+    },
+    "outputs": {
+        "error_cases": "results/error_analysis/error_cases.csv",
+        "feature_comparison": "results/error_analysis/feature_comparison.csv",
+        "probability_plot": "results/error_analysis/prediction_probability_distribution.png"
+    }
+}

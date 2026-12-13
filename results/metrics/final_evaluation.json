@@ -1,0 +1,52 @@
+{
+    "project": "NASA PROMISE JM1 Software Defect Prediction",
+    "model": "Tuned XGBoost Classifier",
+    "evaluation_dataset": "data/splits/test.parquet",
+    "test_samples": 1783,
+    "number_of_features": 21,
+    "decision_threshold": 0.5,
+    "primary_metric": "ROC-AUC",
+    "metrics": {
+        "roc_auc": 0.7190495747187308,
+        "accuracy": 0.7930454290521592,
+        "precision": 0.6701030927835051,
+        "recall": 0.16169154228855723,
+        "f1_score": 0.2605210420841683,
+        "mcc": 0.2552157481824917,
+        "average_precision": 0.4416101261478511
+    },
+    "confusion_matrix": {
+        "true_negative": 1349,
+        "false_positive": 32,
+        "false_negative": 337,
+        "true_positive": 65
+    },
+    "classification_report": {
+        "Non-defective": {
+            "precision": 0.8001186239620404,
+            "recall": 0.9768283852280956,
+            "f1-score": 0.879686990544506,
+            "support": 1381.0
+        },
+        "Defective": {
+            "precision": 0.6701030927835051,
+            "recall": 0.16169154228855723,
+            "f1-score": 0.2605210420841683,
+            "support": 402.0
+        },
+        "accuracy": 0.7930454290521592,
+        "macro avg": {
+            "precision": 0.7351108583727728,
+            "recall": 0.5692599637583264,
+            "f1-score": 0.5701040163143372,
+            "support": 1783.0
+        },
+        "weighted avg": {
+            "precision": 0.7708049708303684,
+            "recall": 0.7930454290521592,
+            "f1-score": 0.740088162007739,
+            "support": 1783.0
+        }
+    },
+    "test_set_note": "The holdout set was previously evaluated for the Week 1 baseline. This is the final evaluation of the frozen model."
+}

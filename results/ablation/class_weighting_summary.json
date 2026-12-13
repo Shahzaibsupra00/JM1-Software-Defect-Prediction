@@ -1,0 +1,83 @@
+{
+    "project": "NASA PROMISE JM1 Software Defect Prediction",
+    "experiment": "Class Weighting Ablation",
+    "training_dataset": "data/splits/train.parquet",
+    "test_dataset_used": false,
+    "cv_strategy": "5-Fold Stratified Cross-Validation",
+    "random_state": 42,
+    "threshold": 0.5,
+    "class_weighting_method": "Negative training samples / Positive training samples",
+    "imputation": "Median imputation fitted separately inside each fold",
+    "baseline_parameters": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "eval_metric": "logloss",
+        "random_state": 42
+    },
+    "results": {
+        "Baseline": {
+            "roc_auc": {
+                "mean": 0.6934,
+                "std": 0.0191
+            },
+            "accuracy": {
+                "mean": 0.7778,
+                "std": 0.0047
+            },
+            "precision": {
+                "mean": 0.5248,
+                "std": 0.0418
+            },
+            "recall": {
+                "mean": 0.1433,
+                "std": 0.0188
+            },
+            "f1_score": {
+                "mean": 0.2247,
+                "std": 0.0246
+            },
+            "mcc": {
+                "mean": 0.1832,
+                "std": 0.0249
+            }
+        },
+        "Class-Weighted": {
+            "roc_auc": {
+                "mean": 0.6918,
+                "std": 0.0209
+            },
+            "accuracy": {
+                "mean": 0.6936,
+                "std": 0.0075
+            },
+            "precision": {
+                "mean": 0.3757,
+                "std": 0.0106
+            },
+            "recall": {
+                "mean": 0.5452,
+                "std": 0.0221
+            },
+            "f1_score": {
+                "mean": 0.4448,
+                "std": 0.0131
+            },
+            "mcc": {
+                "mean": 0.2511,
+                "std": 0.0176
+            }
+        }
+    },
+    "weighted_minus_baseline": {
+        "roc_auc": -0.0016,
+        "accuracy": -0.0842,
+        "precision": -0.1491,
+        "recall": 0.4019,
+        "f1_score": 0.2201,
+        "mcc": 0.0679
+    },
+    "execution_time_seconds": 9.7012
+}

@@ -1,0 +1,42 @@
+{
+    "project": {
+        "name": "JM1 Software Defect Prediction",
+        "dataset": "NASA PROMISE JM1",
+        "model": "XGBoost Classifier"
+    },
+    "dataset": {
+        "source": "OpenML",
+        "openml_dataset_id": 1053,
+        "target_column": "defects"
+    },
+    "preprocessing": {
+        "remove_exact_duplicates": true,
+        "test_size": 0.20,
+        "random_state": 42,
+        "stratify": true,
+        "imputation_strategy": null
+    },
+    "model_parameters": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "eval_metric": "logloss",
+        "random_state": 42
+    },
+    "imbalance_handling": {
+        "scale_pos_weight": null
+    },
+    "evaluation": {
+        "primary_metric": "roc_auc",
+        "secondary_metrics": [
+            "f1",
+            "precision",
+            "recall",
+            "matthews_corrcoef",
+            "accuracy"
+        ],
+        "classification_threshold": 0.5
+    }
+}

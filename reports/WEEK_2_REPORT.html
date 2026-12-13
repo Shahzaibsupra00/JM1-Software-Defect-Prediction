@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>WEEK_2_REPORT.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="week-2-report--hyperparameter-tuning-and-ablation-studies">Week 2 Report — Hyperparameter Tuning and Ablation Studies</h1>
+<p><strong>Project:</strong> Software Defect Prediction Using XGBoost<br>
+<strong>Dataset:</strong> NASA PROMISE JM1<br>
+<strong>Dataset Source:</strong> OpenML<br>
+<strong>OpenML Dataset ID:</strong> 1053<br>
+<strong>Dataset Version:</strong> 1<br>
+<strong>Model:</strong> XGBoost Classifier<br>
+<strong>Primary Evaluation Metric:</strong> ROC-AUC<br>
+<strong>Target Variable:</strong> <code>defects</code><br>
+<strong>Experiment Period:</strong> Week 2</p>
+<hr>
+<h2 id="1-introduction">1. Introduction</h2>
+<p>During Week 1, the NASA PROMISE JM1 dataset was acquired, audited, preprocessed, and divided into training and testing subsets. An initial XGBoost baseline model was also trained and evaluated.</p>
+<p>The objective of Week 2 was to improve and investigate the baseline model through systematic experimentation. The work focused on five-fold stratified cross-validation, hyperparameter tuning, class-weighting analysis, classification threshold analysis, and model-complexity ablation.</p>
+<p>All Week 2 experiments were performed using the training dataset only. The independent holdout test dataset was not used for hyperparameter tuning, ablation studies, or threshold selection.</p>
+<p>The primary evaluation metric remained ROC-AUC, while accuracy, precision, recall, F1-score, and Matthews Correlation Coefficient (MCC) were used as secondary evaluation metrics.</p>
+<h2 id="2-week-2-objectives">2. Week 2 Objectives</h2>
+<p>The main objectives were:</p>
+<ol>
+<li>Establish a consistent baseline using five-fold stratified cross-validation.</li>
+<li>Perform hyperparameter optimization using RandomizedSearchCV.</li>
+<li>Investigate the effect of class weighting on minority-class detection.</li>
+<li>Analyze classification thresholds using out-of-fold predictions.</li>
+<li>Investigate the effect of XGBoost tree depth on predictive performance.</li>
+<li>Compare experimental results and identify a candidate configuration for final evaluation.</li>
+<li>Maintain separation between training-based experimentation and independent test evaluation.</li>
+</ol>
+<h2 id="3-experimental-environment">3. Experimental Environment</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programming Language</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>Machine Learning Library</td>
+<td>XGBoost</td>
+</tr>
+<tr>
+<td>Data Processing</td>
+<td>Pandas, NumPy</td>
+</tr>
+<tr>
+<td>Model Evaluation</td>
+<td>Scikit-learn</td>
+</tr>
+<tr>
+<td>Dataset Format</td>
+<td>Parquet</td>
+</tr>
+<tr>
+<td>Dataset</td>
+<td>NASA PROMISE JM1</td>
+</tr>
+<tr>
+<td>Training Samples</td>
+<td>7,129</td>
+</tr>
+<tr>
+<td>Number of Features</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Target Variable</td>
+<td>defects</td>
+</tr>
+<tr>
+<td>Cross-Validation</td>
+<td>5-Fold Stratified</td>
+</tr>
+<tr>
+<td>Random State</td>
+<td>42</td>
+</tr>
+<tr>
+<td>Primary Metric</td>
+<td>ROC-AUC</td>
+</tr>
+<tr>
+<td>Imputation</td>
+<td>Median</td>
+</tr>
+<tr>
+<td>Class Weighting</td>
+<td>Investigated separately</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-training-dataset">3.1 Training Dataset</h3>
+<p>The training dataset contained:</p>
+<ul>
+<li>Total training records: 7,129</li>
+<li>Non-defective modules: 5,524</li>
+<li>Defective modules: 1,605</li>
+<li>Input features: 21</li>
+<li>Target column: <code>defects</code></li>
+<li>Missing feature values: 0</li>
+</ul>
+<p>The training data was used for all Week 2 experiments.</p>
+<h3 id="32-cross-validation-strategy">3.2 Cross-Validation Strategy</h3>
+<p>Five-fold stratified cross-validation was used to evaluate model performance.</p>
+<p>The following configuration was maintained:</p>
+<ul>
+<li>Number of folds: 5</li>
+<li>Shuffling: Enabled</li>
+<li>Random state: 42</li>
+<li>Stratification: Enabled</li>
+</ul>
+<p>Each experiment used the same training data and cross-validation configuration.</p>
+<p>Median imputation was fitted separately using each fold's training subset and then applied to its corresponding validation subset. This prevented validation-fold information from influencing imputation.</p>
+<p>The holdout test dataset was excluded from all Week 2 experiments.</p>
+<h2 id="4-baseline-model-cross-validation">4. Baseline Model Cross-Validation</h2>
+<p>Before performing additional experiments, the baseline XGBoost model was evaluated using five-fold stratified cross-validation.</p>
+<h3 id="41-baseline-model-parameters">4.1 Baseline Model Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align:right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objective</td>
+<td style="text-align:right">binary:logistic</td>
+</tr>
+<tr>
+<td>n_estimators</td>
+<td style="text-align:right">200</td>
+</tr>
+<tr>
+<td>max_depth</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>learning_rate</td>
+<td style="text-align:right">0.05</td>
+</tr>
+<tr>
+<td>subsample</td>
+<td style="text-align:right">0.8</td>
+</tr>
+<tr>
+<td>colsample_bytree</td>
+<td style="text-align:right">0.8</td>
+</tr>
+<tr>
+<td>eval_metric</td>
+<td style="text-align:right">logloss</td>
+</tr>
+<tr>
+<td>random_state</td>
+<td style="text-align:right">42</td>
+</tr>
+<tr>
+<td>scale_pos_weight</td>
+<td style="text-align:right">1.0</td>
+</tr>
+<tr>
+<td>Classification Threshold</td>
+<td style="text-align:right">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>No class weighting was applied to the baseline model.</p>
+<h3 id="42-fold-wise-results">4.2 Fold-wise Results</h3>
+<table>
+<thead>
+<tr>
+<th>Fold</th>
+<th style="text-align:right">ROC-AUC</th>
+<th style="text-align:right">Accuracy</th>
+<th style="text-align:right">Precision</th>
+<th style="text-align:right">Recall</th>
+<th style="text-align:right">F1-score</th>
+<th style="text-align:right">MCC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">0.6603</td>
+<td style="text-align:right">0.7798</td>
+<td style="text-align:right">0.5368</td>
+<td style="text-align:right">0.1589</td>
+<td style="text-align:right">0.2452</td>
+<td style="text-align:right">0.1994</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">0.7045</td>
+<td style="text-align:right">0.7833</td>
+<td style="text-align:right">0.5789</td>
+<td style="text-align:right">0.1371</td>
+<td style="text-align:right">0.2217</td>
+<td style="text-align:right">0.2010</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">0.6945</td>
+<td style="text-align:right">0.7784</td>
+<td style="text-align:right">0.5301</td>
+<td style="text-align:right">0.1371</td>
+<td style="text-align:right">0.2178</td>
+<td style="text-align:right">0.1816</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right">0.7003</td>
+<td style="text-align:right">0.7770</td>
+<td style="text-align:right">0.5146</td>
+<td style="text-align:right">0.1651</td>
+<td style="text-align:right">0.2500</td>
+<td style="text-align:right">0.1934</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align:right">0.7073</td>
+<td style="text-align:right">0.7705</td>
+<td style="text-align:right">0.4634</td>
+<td style="text-align:right">0.1184</td>
+<td style="text-align:right">0.1886</td>
+<td style="text-align:right">0.1409</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-baseline-cross-validation-summary">4.3 Baseline Cross-Validation Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Mean</th>
+<th style="text-align:right">Standard Deviation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC</td>
+<td style="text-align:right">0.6934</td>
+<td style="text-align:right">0.0191</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td style="text-align:right">0.7778</td>
+<td style="text-align:right">0.0047</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td style="text-align:right">0.5248</td>
+<td style="text-align:right">0.0418</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td style="text-align:right">0.1433</td>
+<td style="text-align:right">0.0188</td>
+</tr>
+<tr>
+<td>F1-score</td>
+<td style="text-align:right">0.2247</td>
+<td style="text-align:right">0.0246</td>
+</tr>
+<tr>
+<td>MCC</td>
+<td style="text-align:right">0.1832</td>
+<td style="text-align:right">0.0249</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-baseline-interpretation">4.4 Baseline Interpretation</h3>
+<p>The baseline model achieved a mean ROC-AUC of 0.6934 across five validation folds.</p>
+<p>However, its mean recall was only 0.1433, indicating that the model identified a relatively small proportion of defective software modules at the default classification threshold of 0.5.</p>
+<p>This demonstrated the need to investigate class imbalance, classification thresholds, and model configurations.</p>
+<p>The baseline results were retained as the reference point for subsequent experiments.</p>
+<h2 id="5-hyperparameter-tuning">5. Hyperparameter Tuning</h2>
+<h3 id="51-objective">5.1 Objective</h3>
+<p>Hyperparameter tuning was performed to investigate whether alternative XGBoost configurations could improve predictive performance.</p>
+<p>RandomizedSearchCV was used with:</p>
+<ul>
+<li>Number of parameter combinations: 20</li>
+<li>Cross-validation folds: 5</li>
+<li>Scoring metric: ROC-AUC</li>
+<li>Random state: 42</li>
+<li>Data used: Training dataset only</li>
+<li>Preprocessing: Median imputation inside the cross-validation pipeline</li>
+</ul>
+<h3 id="52-search-space">5.2 Search Space</h3>
+<p>The following hyperparameters were investigated:</p>
+<table>
+<thead>
+<tr>
+<th>Hyperparameter</th>
+<th>Search Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n_estimators</td>
+<td>100–500</td>
+</tr>
+<tr>
+<td>max_depth</td>
+<td>3–8</td>
+</tr>
+<tr>
+<td>learning_rate</td>
+<td>0.01–0.20</td>
+</tr>
+<tr>
+<td>subsample</td>
+<td>0.60–1.00</td>
+</tr>
+<tr>
+<td>colsample_bytree</td>
+<td>0.60–1.00</td>
+</tr>
+<tr>
+<td>min_child_weight</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td>gamma</td>
+<td>0–0.50</td>
+</tr>
+<tr>
+<td>reg_lambda</td>
+<td>0.1–10</td>
+</tr>
+</tbody>
+</table>
+<p>RandomizedSearchCV evaluated 20 sampled parameter configurations using five-fold cross-validation.</p>
+<h3 id="53-best-hyperparameters">5.3 Best Hyperparameters</h3>
+<p>The best configuration identified by RandomizedSearchCV was:</p>
+<table>
+<thead>
+<tr>
+<th>Hyperparameter</th>
+<th style="text-align:right">Best Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n_estimators</td>
+<td style="text-align:right">408</td>
+</tr>
+<tr>
+<td>max_depth</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>learning_rate</td>
+<td style="text-align:right">0.01534</td>
+</tr>
+<tr>
+<td>subsample</td>
+<td style="text-align:right">0.93298</td>
+</tr>
+<tr>
+<td>colsample_bytree</td>
+<td style="text-align:right">0.78370</td>
+</tr>
+<tr>
+<td>min_child_weight</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>gamma</td>
+<td style="text-align:right">0.16685</td>
+</tr>
+<tr>
+<td>reg_lambda</td>
+<td style="text-align:right">8.70602</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-tuning-results">5.4 Tuning Results</h3>
+<table>
+<thead>
+<tr>
+<th>Evaluation</th>
+<th style="text-align:right">ROC-AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline 5-fold CV</td>
+<td style="text-align:right">0.6934</td>
+</tr>
+<tr>
+<td>Tuned model best CV score</td>
+<td style="text-align:right">0.6968</td>
+</tr>
+<tr>
+<td>Improvement</td>
+<td style="text-align:right">+0.0034</td>
+</tr>
+</tbody>
+</table>
+<p>The hyperparameter-tuned model achieved a best cross-validation ROC-AUC of approximately 0.6968.</p>
+<p>This represents a modest improvement of approximately 0.0034 over the baseline cross-validation mean.</p>
+<p>The three highest-scoring configurations produced very similar ROC-AUC values, indicating that the improvement was small rather than substantial.</p>
+<h3 id="55-interpretation">5.5 Interpretation</h3>
+<p>Hyperparameter optimization provided a slight improvement in ROC-AUC.</p>
+<p>However, the difference between the baseline and tuned model was relatively small. Therefore, the tuned configuration should be considered a promising candidate rather than a conclusively superior model.</p>
+<p>The best configuration was saved as:</p>
+<p><code>models/xgboost_tuned_pipeline.joblib</code></p>
+<p>The tuning results were saved in:</p>
+<ul>
+<li><code>results/tuning/tuning_summary.json</code></li>
+<li><code>results/tuning/randomized_search_results.csv</code></li>
+</ul>
+<h2 id="6-ablation-experiment-1--class-weighting">6. Ablation Experiment 1 — Class Weighting</h2>
+<h3 id="61-objective">6.1 Objective</h3>
+<p>The JM1 dataset contains more non-defective modules than defective modules.</p>
+<p>Class weighting was investigated to determine whether increasing the importance of defective modules during training could improve minority-class detection.</p>
+<p>Two configurations were compared:</p>
+<ol>
+<li>Baseline XGBoost without class weighting.</li>
+<li>Class-weighted XGBoost using <code>scale_pos_weight</code>.</li>
+</ol>
+<p>The class-weighting value was calculated separately within each fold using:</p>
+<p>scale_pos_weight = Number of negative training samples / Number of positive training samples</p>
+<p>The calculated values were approximately 3.44.</p>
+<h3 id="62-experimental-configuration">6.2 Experimental Configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross-validation</td>
+<td>5-Fold Stratified</td>
+</tr>
+<tr>
+<td>Baseline scale_pos_weight</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Weighted scale_pos_weight</td>
+<td>Approximately 3.44</td>
+</tr>
+<tr>
+<td>Classification Threshold</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Imputation</td>
+<td>Median</td>
+</tr>
+<tr>
+<td>Test Dataset Used</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-results">6.3 Results</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Baseline</th>
+<th style="text-align:right">Class-Weighted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC</td>
+<td style="text-align:right">0.6934</td>
+<td style="text-align:right">0.6918</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td style="text-align:right">0.7778</td>
+<td style="text-align:right">0.6936</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td style="text-align:right">0.5248</td>
+<td style="text-align:right">0.3757</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td style="text-align:right">0.1433</td>
+<td style="text-align:right">0.5452</td>
+</tr>
+<tr>
+<td>F1-score</td>
+<td style="text-align:right">0.2247</td>
+<td style="text-align:right">0.4448</td>
+</tr>
+<tr>
+<td>MCC</td>
+<td style="text-align:right">0.1832</td>
+<td style="text-align:right">0.2511</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-performance-differences">6.4 Performance Differences</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Weighted − Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC</td>
+<td style="text-align:right">-0.0016</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td style="text-align:right">-0.0842</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td style="text-align:right">-0.1491</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td style="text-align:right">+0.4019</td>
+</tr>
+<tr>
+<td>F1-score</td>
+<td style="text-align:right">+0.2201</td>
+</tr>
+<tr>
+<td>MCC</td>
+<td style="text-align:right">+0.0679</td>
+</tr>
+</tbody>
+</table>
+<h3 id="65-interpretation">6.5 Interpretation</h3>
+<p>Class weighting considerably improved the model's ability to identify defective software modules.</p>
+<p>Recall increased from 0.1433 to 0.5452, while F1-score increased from 0.2247 to 0.4448.</p>
+<p>MCC also improved from 0.1832 to 0.2511.</p>
+<p>However, precision and accuracy decreased. This indicates that the weighted model identified more defective modules but also produced more false-positive predictions.</p>
+<p>The ROC-AUC decreased slightly from 0.6934 to 0.6918.</p>
+<p>Therefore, class weighting improved minority-class detection at the default threshold, but it did not improve the primary evaluation metric.</p>
+<p>Both configurations were retained for further comparison.</p>
+<p>The results were saved in:</p>
+<ul>
+<li><code>results/ablation/class_weighting_results.csv</code></li>
+<li><code>results/ablation/class_weighting_summary.json</code></li>
+</ul>
+<h2 id="7-classification-threshold-analysis">7. Classification Threshold Analysis</h2>
+<h3 id="71-objective">7.1 Objective</h3>
+<p>The default classification threshold of 0.5 may not be optimal for an imbalanced dataset.</p>
+<p>Threshold analysis was conducted to investigate how different probability thresholds affect classification performance.</p>
+<p>Out-of-fold (OOF) probabilities were generated using five-fold stratified cross-validation for:</p>
+<ol>
+<li>Baseline XGBoost.</li>
+<li>Class-weighted XGBoost.</li>
+</ol>
+<p>The holdout test dataset was not used.</p>
+<h3 id="72-thresholds-investigated">7.2 Thresholds Investigated</h3>
+<p>Threshold values ranged from 0.10 to 0.90, using increments of 0.05.</p>
+<p>The following metrics were calculated:</p>
+<ul>
+<li>Accuracy</li>
+<li>Precision</li>
+<li>Recall</li>
+<li>F1-score</li>
+<li>MCC</li>
+</ul>
+<h3 id="73-results">7.3 Results</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Baseline</th>
+<th style="text-align:right">Class-Weighted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best F1 threshold</td>
+<td style="text-align:right">0.20</td>
+<td style="text-align:right">0.45</td>
+</tr>
+<tr>
+<td>Best F1-score</td>
+<td style="text-align:right">0.4476</td>
+<td style="text-align:right">0.4484</td>
+</tr>
+<tr>
+<td>Precision at best F1</td>
+<td style="text-align:right">0.3407</td>
+<td style="text-align:right">0.3461</td>
+</tr>
+<tr>
+<td>Recall at best F1</td>
+<td style="text-align:right">0.6523</td>
+<td style="text-align:right">0.6368</td>
+</tr>
+<tr>
+<td>Best MCC threshold</td>
+<td style="text-align:right">0.30</td>
+<td style="text-align:right">0.55</td>
+</tr>
+<tr>
+<td>Best MCC</td>
+<td style="text-align:right">0.2609</td>
+<td style="text-align:right">0.2626</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-interpretation">7.4 Interpretation</h3>
+<p>The threshold analysis demonstrated that changing the classification threshold can substantially affect defective-module detection.</p>
+<p>The baseline model achieved its highest observed F1-score at a threshold of 0.20.</p>
+<p>The class-weighted model achieved its highest observed F1-score at a threshold of 0.45.</p>
+<p>Both configurations produced similar best F1-scores.</p>
+<p>The best MCC values were also close, with a slight advantage for the class-weighted model.</p>
+<p>These results demonstrate that classification threshold selection is important when working with imbalanced software defect datasets.</p>
+<p><strong>Methodological limitation:</strong> The reported best F1 and MCC values are exploratory results calculated from the same out-of-fold predictions used to identify the best thresholds. They are not unbiased estimates of performance at a previously fixed threshold. A threshold must be frozen before independent holdout test evaluation. Further nested validation would be needed for an unbiased estimate of the complete threshold-selection procedure.</p>
+<p>The generated files were:</p>
+<ul>
+<li><code>results/threshold_analysis/oof_predictions.csv</code></li>
+<li><code>results/threshold_analysis/threshold_comparison.csv</code></li>
+<li><code>results/threshold_analysis/threshold_analysis_summary.json</code></li>
+</ul>
+<h2 id="8-ablation-experiment-2--model-complexity">8. Ablation Experiment 2 — Model Complexity</h2>
+<h3 id="81-objective">8.1 Objective</h3>
+<p>The second ablation experiment investigated how XGBoost tree depth affects predictive performance.</p>
+<p>Three configurations were compared:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th style="text-align:right">max_depth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shallow Trees</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Baseline Trees</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Deeper Trees</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table>
+<p>All other model parameters were kept unchanged.</p>
+<p>Class weighting was disabled in this experiment.</p>
+<h3 id="82-experimental-configuration">8.2 Experimental Configuration</h3>
+<ul>
+<li>Five-fold stratified cross-validation.</li>
+<li>Same training dataset.</li>
+<li>Same random state: 42.</li>
+<li>Median imputation fitted separately inside each fold.</li>
+<li>Classification threshold: 0.5.</li>
+<li>No class weighting.</li>
+<li>Holdout test dataset excluded.</li>
+</ul>
+<h3 id="83-results">8.3 Results</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Depth 3</th>
+<th style="text-align:right">Depth 4</th>
+<th style="text-align:right">Depth 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC</td>
+<td style="text-align:right">0.6943</td>
+<td style="text-align:right">0.6934</td>
+<td style="text-align:right">0.6894</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td style="text-align:right">0.7803</td>
+<td style="text-align:right">0.7778</td>
+<td style="text-align:right">0.7781</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td style="text-align:right">0.5491</td>
+<td style="text-align:right">0.5248</td>
+<td style="text-align:right">0.5236</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td style="text-align:right">0.1364</td>
+<td style="text-align:right">0.1433</td>
+<td style="text-align:right">0.1695</td>
+</tr>
+<tr>
+<td>F1-score</td>
+<td style="text-align:right">0.2183</td>
+<td style="text-align:right">0.2247</td>
+<td style="text-align:right">0.2554</td>
+</tr>
+<tr>
+<td>MCC</td>
+<td style="text-align:right">0.1886</td>
+<td style="text-align:right">0.1832</td>
+<td style="text-align:right">0.1998</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-interpretation">8.4 Interpretation</h3>
+<p>The depth-3 model achieved the highest mean ROC-AUC of 0.6943, slightly above the baseline depth-4 model's 0.6934.</p>
+<p>The depth-6 model achieved higher recall, F1-score, and MCC than the other configurations, but its ROC-AUC was lower.</p>
+<p>This indicates that increasing tree depth affected the balance between identifying defective modules and overall ranking performance.</p>
+<p>The ROC-AUC difference between depth 3 and depth 4 was only 0.0009. Consequently, the results do not establish a meaningful or statistically significant advantage for depth 3.</p>
+<p>The results were saved in:</p>
+<ul>
+<li><code>results/ablation/model_complexity_results.csv</code></li>
+<li><code>results/ablation/model_complexity_summary.json</code></li>
+</ul>
+<h2 id="9-overall-experimental-comparison">9. Overall Experimental Comparison</h2>
+<p>The following table summarizes the major Week 2 experiments.</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th style="text-align:right">Mean ROC-AUC</th>
+<th style="text-align:right">Mean F1-score</th>
+<th style="text-align:right">Mean MCC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td style="text-align:right">0.6934</td>
+<td style="text-align:right">0.2247</td>
+<td style="text-align:right">0.1832</td>
+</tr>
+<tr>
+<td>Class-Weighted</td>
+<td style="text-align:right">0.6918</td>
+<td style="text-align:right">0.4448</td>
+<td style="text-align:right">0.2511</td>
+</tr>
+<tr>
+<td>Tree Depth 3</td>
+<td style="text-align:right">0.6943</td>
+<td style="text-align:right">0.2183</td>
+<td style="text-align:right">0.1886</td>
+</tr>
+<tr>
+<td>Tree Depth 4</td>
+<td style="text-align:right">0.6934</td>
+<td style="text-align:right">0.2247</td>
+<td style="text-align:right">0.1832</td>
+</tr>
+<tr>
+<td>Tree Depth 6</td>
+<td style="text-align:right">0.6894</td>
+<td style="text-align:right">0.2554</td>
+<td style="text-align:right">0.1998</td>
+</tr>
+<tr>
+<td>Hyperparameter-Tuned</td>
+<td style="text-align:right">0.6968</td>
+<td style="text-align:right">Not directly reported in the tuning summary</td>
+<td style="text-align:right">Not directly reported in the tuning summary</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> The tuned model's value is the best ROC-AUC selected by RandomizedSearchCV, while the other values are mean five-fold results. These values are useful for experimental comparison, but they are not all identical statistical summaries. The tuned model should be evaluated through a consistent validation procedure before final selection.</p>
+<h3 id="91-main-findings">9.1 Main Findings</h3>
+<ol>
+<li>Hyperparameter tuning produced the highest observed cross-validation ROC-AUC of 0.6968.</li>
+<li>Class weighting substantially improved recall, F1-score, and MCC at threshold 0.5.</li>
+<li>Tree depth 3 achieved the highest ROC-AUC among the three complexity configurations.</li>
+<li>Tree depth 6 provided better minority-class recall and F1-score than depths 3 and 4.</li>
+<li>Threshold adjustment substantially improved the observed F1-score of both baseline and class-weighted models.</li>
+<li>ROC-AUC improvements were relatively small, indicating that further evaluation is necessary.</li>
+</ol>
+<h2 id="10-candidate-model-selection">10. Candidate Model Selection</h2>
+<p>Based on the primary evaluation metric, ROC-AUC, the hyperparameter-tuned XGBoost model is the leading candidate for the next evaluation stage.</p>
+<p>Its best cross-validation ROC-AUC was approximately 0.6968, compared with 0.6934 for the baseline.</p>
+<p>However, the improvement is modest, and the model should not be declared conclusively superior based only on the best score from a 20-configuration randomized search.</p>
+<p>The class-weighted model remains an important alternative because it substantially improved defective-class recall and F1-score.</p>
+<p>The final model and classification threshold will be selected using the established validation results and project evaluation priorities. The chosen configuration and threshold must be frozen before the independent test evaluation.</p>
+<h2 id="11-data-leakage-prevention">11. Data Leakage Prevention</h2>
+<p>Data leakage prevention was maintained throughout Week 2.</p>
+<p>The following practices were followed:</p>
+<ol>
+<li>All Week 2 experiments used <code>data/splits/train.parquet</code>.</li>
+<li>The holdout test dataset was not used for hyperparameter tuning.</li>
+<li>The holdout test dataset was not used for class-weighting selection.</li>
+<li>The holdout test dataset was not used for threshold selection.</li>
+<li>Median imputation was fitted separately within each cross-validation training fold.</li>
+<li>Class weights were calculated using only the training labels of the corresponding fold.</li>
+<li>The same stratified cross-validation configuration was used for the baseline and ablation experiments.</li>
+</ol>
+<p>The threshold-selection metrics are explicitly treated as exploratory because the best threshold was selected using the same OOF predictions on which its reported performance was calculated.</p>
+<h2 id="12-generated-files-and-project-outputs">12. Generated Files and Project Outputs</h2>
+<p>The following experiment outputs were generated during Week 2.</p>
+<h3 id="cross-validation">Cross-Validation</h3>
+<ul>
+<li><code>results/cross_validation/baseline_cv_results.json</code></li>
+<li><code>results/cross_validation/baseline_cv_folds.csv</code></li>
+</ul>
+<h3 id="hyperparameter-tuning">Hyperparameter Tuning</h3>
+<ul>
+<li><code>results/tuning/tuning_summary.json</code></li>
+<li><code>results/tuning/randomized_search_results.csv</code></li>
+<li><code>models/xgboost_tuned_pipeline.joblib</code></li>
+</ul>
+<h3 id="class-weighting-ablation">Class-Weighting Ablation</h3>
+<ul>
+<li><code>results/ablation/class_weighting_results.csv</code></li>
+<li><code>results/ablation/class_weighting_summary.json</code></li>
+</ul>
+<h3 id="threshold-analysis">Threshold Analysis</h3>
+<ul>
+<li><code>results/threshold_analysis/oof_predictions.csv</code></li>
+<li><code>results/threshold_analysis/threshold_comparison.csv</code></li>
+<li><code>results/threshold_analysis/threshold_analysis_summary.json</code></li>
+</ul>
+<h3 id="model-complexity-ablation">Model-Complexity Ablation</h3>
+<ul>
+<li><code>results/ablation/model_complexity_results.csv</code></li>
+<li><code>results/ablation/model_complexity_summary.json</code></li>
+</ul>
+<h2 id="13-conclusion">13. Conclusion</h2>
+<p>Week 2 focused on systematic experimentation and evaluation of the NASA PROMISE JM1 software defect prediction model.</p>
+<p>The baseline XGBoost classifier achieved a mean five-fold ROC-AUC of 0.6934.</p>
+<p>Randomized hyperparameter tuning achieved a best cross-validation ROC-AUC of approximately 0.6968, representing a modest improvement.</p>
+<p>The class-weighting experiment demonstrated that minority-class detection could be improved substantially. Recall increased from 0.1433 to 0.5452, while F1-score increased from 0.2247 to 0.4448. However, ROC-AUC decreased slightly.</p>
+<p>Threshold analysis demonstrated that adjusting classification thresholds could improve the balance between precision and recall. Model-complexity analysis showed that tree depth also influenced the prediction results.</p>
+<p>Overall, the experiments provided useful evidence about the behavior of XGBoost on the imbalanced JM1 dataset.</p>
+<p>The hyperparameter-tuned configuration is the leading candidate based on ROC-AUC, while the class-weighted configuration offers a stronger alternative when defective-module recall is prioritized.</p>
+<p>The next stage will focus on final model selection, freezing the selected configuration and classification threshold, evaluating the independent holdout test dataset once, and completing the final project documentation.</p>
+<hr>
+<p><strong>Week 2 Status:</strong> Completed</p>
+<p><strong>Primary Evaluation Metric:</strong> ROC-AUC</p>
+<p><strong>Best Observed Tuning CV ROC-AUC:</strong> 0.6968</p>
+<p><strong>Independent Holdout Test Dataset Used During Week 2:</strong> No</p>
+
+</body>
+</html>

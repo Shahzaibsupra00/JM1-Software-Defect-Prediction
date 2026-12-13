@@ -1,0 +1,56 @@
+{
+    "dataset": "NASA PROMISE JM1",
+    "openml_dataset_id": 1053,
+    "target_column": "defects",
+    "target_encoding": {
+        "0": "Non-defective",
+        "1": "Defective"
+    },
+    "original_rows": 10885,
+    "duplicate_rows_removed": 1973,
+    "missing_target_rows_removed": 0,
+    "rows_after_cleaning": 8912,
+    "number_of_features": 21,
+    "feature_columns": [
+        "loc",
+        "v(g)",
+        "ev(g)",
+        "iv(g)",
+        "n",
+        "v",
+        "l",
+        "d",
+        "i",
+        "e",
+        "b",
+        "t",
+        "lOCode",
+        "lOComment",
+        "lOBlank",
+        "locCodeAndComment",
+        "uniq_Op",
+        "uniq_Opnd",
+        "total_Op",
+        "total_Opnd",
+        "branchCount"
+    ],
+    "missing_feature_values_before_imputation": 25,
+    "negative_feature_value_counts": {},
+    "split_method": "Stratified train_test_split",
+    "training_percentage": 80,
+    "testing_percentage": 20,
+    "random_state": 42,
+    "train_rows": 7129,
+    "test_rows": 1783,
+    "train_class_distribution": {
+        "0": 5524,
+        "1": 1605
+    },
+    "test_class_distribution": {
+        "0": 1381,
+        "1": 402
+    },
+    "imputation_strategy": "Median",
+    "imputer_fitted_on": "Training data only",
+    "train_test_overlap": 0
+}
