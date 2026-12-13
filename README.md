@@ -114,7 +114,7 @@ JM1-Software-Defect-Prediction/
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/Shahzaibsupra00/JM1-Software-Defect-Prediction.git
 cd JM1-Software-Defect-Prediction
 ```
 
